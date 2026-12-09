@@ -1,0 +1,16 @@
+# Mini-site de démonstration BMCT (ARKEDIA 3D)
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Démonstration : pas d'indexation tant que BMCT n'a pas validé le site
+    X-Robots-Tag = "noindex, nofollow"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/site/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
